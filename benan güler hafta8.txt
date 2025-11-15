@@ -1,0 +1,22 @@
+select * from production.stocks
+where(quantity between 20 and 25)
+
+select AVG(quantity) from production.stocks
+where (quantity>14)
+union
+select * from production.stocks
+where (quantity > AVG(quantity))
+
+select store_id from production.stocks
+union
+select order_id from sales.orders
+
+select*from production.stocks
+where quantity>(select avg(quantity) from production.stocks);
+
+select * from production.stocks
+where (quantity>14)
+
+select *  from  production.products
+where (model_year between 2016 and 2018) and (list_price<(select avg(list_price) from production.stocks))
+benan güler
